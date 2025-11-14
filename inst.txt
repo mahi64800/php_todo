@@ -1,0 +1,58 @@
+# 🐧 Linux Migration & Deployment Instructions (Docker)
+
+This file contains all required commands for migrating and running the PHP application on **Linux (VirtualBox)** using Docker.
+
+---
+
+## 🔁 1. Move Project to Linux
+
+Move your Windows folder:
+
+
+
+
+
+to Linux location:
+
+
+
+
+Using any method:
+- FileZilla  
+- Shared Folders  
+- USB transfer  
+- Git clone  
+
+### ✔ Verify folder on Linux
+```bash
+ls /home/student
+ls /home/student/php_app_lab2
+
+
+sudo apt update
+sudo apt install docker.io -y
+
+
+sudo usermod -aG docker $USER
+newgrp docker
+
+
+docker --version
+
+
+cd /home/student/php_app_lab2
+
+
+
+
+docker build -t php_app .
+
+
+docker run -d -p 8080:80 --name php_container php_app
+
+
+
+docker ps
+
+
+http://localhost:8080
